@@ -1,0 +1,86 @@
+<div class="container">
+  <h1>Gestión de Medicamentos</h1>
+
+  <!-- Formulario para crear -->
+  <div class="formulario">
+    <h2>Nuevo Medicamento</h2>
+    
+    <div class="campo">
+      <label>Nombre:</label>
+      <input [(ngModel)]="nuevoMedicamento.nombre" placeholder="Ej. Ibuprofeno" />
+    </div>
+    
+    <div class="campo">
+      <label>Laboratorio:</label>
+      <input [(ngModel)]="nuevoMedicamento.laboratorio" placeholder="Ej. Pfizer" />
+    </div>
+    
+    <div class="campo">
+      <label>Precio ($):</label>
+      <input [(ngModel)]="nuevoMedicamento.precio" type="number" placeholder="0" />
+    </div>
+    
+    <div class="campo">
+      <label>Stock:</label>
+      <input [(ngModel)]="nuevoMedicamento.stock" type="number" placeholder="0" />
+    </div>
+    
+    <button (click)="crearMedicamento()">Agregar Medicamento</button>
+  </div>
+
+  <!-- Lista -->
+  <h2>Lista de Medicamentos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Laboratorio</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let med of medicamentos">
+        <td>{{ med.id }}</td>
+        <td>{{ med.nombre }}</td>
+        <td>{{ med.laboratorio }}</td>
+        <td>${{ med.precio }}</td>
+        <td>{{ med.stock }}</td>
+        <td>
+          <button (click)="iniciarEdicion(med)">Editar</button>
+          <button (click)="eliminarMedicamento(med.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Editar -->
+  <div *ngIf="editando" class="formulario-editar">
+    <h2>Editar Medicamento</h2>
+    
+    <div class="campo">
+      <label>Nombre:</label>
+      <input [(ngModel)]="editando.nombre" placeholder="Nombre" />
+    </div>
+    
+    <div class="campo">
+      <label>Laboratorio:</label>
+      <input [(ngModel)]="editando.laboratorio" placeholder="Laboratorio" />
+    </div>
+    
+    <div class="campo">
+      <label>Precio ($):</label>
+      <input [(ngModel)]="editando.precio" type="number" placeholder="0" />
+    </div>
+    
+    <div class="campo">
+      <label>Stock:</label>
+      <input [(ngModel)]="editando.stock" type="number" placeholder="0" />
+    </div>
+    
+    <button (click)="actualizarMedicamento()">Actualizar</button>
+    <button (click)="cancelarEdicion()">Cancelar</button>
+  </div>
+</div>
