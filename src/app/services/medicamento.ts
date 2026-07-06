@@ -1,5 +1,3 @@
-import { Service } from '@angular/core';
-
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -8,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class MedicamentoService {
-  private apiUrl = 'http://localhost:8080/api/medicamentos';
+  private apiUrl = 'https://api-medicamentos-express.onrender.com/api/medicamentos';
 
   constructor(private http: HttpClient) {}
 
